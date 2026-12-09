@@ -49,3 +49,9 @@ preserve retrieval and answer quality.
 - Baseline and candidate results are compared.
 - Regressions are explicitly documented.
 - Relevant automated tests pass.
+
+## Report format
+
+Include the evaluation date, code or configuration versions, dataset identity, and the exact commands or procedure used. Report baseline and candidate values side by side for each metric, along with sample counts and any aggregation method.
+
+Separate measured results from estimates. Describe material regressions, improvements, uncertainty, and trade-offs; do not imply that a change caused an improvement if the comparison was not controlled. If an evaluation cannot be run, state the blocker and do not present unmeasured outcomes as results.
