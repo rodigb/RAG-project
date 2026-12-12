@@ -6,24 +6,28 @@ Instructions for AI coding agents working in this repository. Keep this file sho
 
 | Area | Choice |
 | --- | --- |
-| Frontend framework | React + TypeScript |
-| Frontend build tool | Vite |
-| Styling | Tailwind CSS v4 |
-| Frontend test runner | Vitest |
-| Package manager | Yarn |
+| Frontend framework | React 19 + TypeScript 6 (`~6.0`; typescript-eslint does not support 6.1+/7 yet) |
+| Frontend build tool | Vite 8, with Vite DevTools in dev (`devtools.apply: 'serve'`) |
+| Styling | Tailwind CSS v4 (`@tailwindcss/vite`; tokens in `frontend/src/index.css`) |
+| Frontend lint/format | ESLint 9 (not 10: `eslint-plugin-jsx-a11y` supports up to 9) + typescript-eslint; Prettier + `prettier-plugin-tailwindcss` |
+| Frontend test runner | Vitest + React Testing Library + MSW |
+| Package manager | Yarn 1 (classic); commit `yarn.lock`, never mix with npm |
+| Node.js | 24 LTS (see `.nvmrc`); minimum `^22.22.2 \|\| >=24.15.0` (Vitest, jsdom, MSW and jest-dom need Node 22+) |
 | Backend | Python (FastAPI) |
 | Evaluations | TypeScript |
 
-`frontend/`, `backend/`, and `evaluations/` are not yet scaffolded. Use the choices above when scaffolding them, and register the commands below as the corresponding scripts/tasks once each project exists.
+`frontend/` is scaffolded. `backend/` and `evaluations/` are not yet scaffolded; use the choices above when scaffolding them, and register the commands below as scripts/tasks once each project exists.
 
-### Lint/type-check tooling already in place
+Not yet decided for the frontend (ask before picking one): client-side router, data-fetching library (see `data-fetching.instructions.md`), and markdown renderer for answers.
 
-Even before the apps are scaffolded, the configs that enforce several repository conventions already exist, so `yarn lint`/`yarn typecheck` (frontend) and `ruff check .`/`mypy .` (backend) will work as soon as the matching devDependencies are installed:
+### Lint/type-check tooling
 
-- `frontend/tsconfig.json` — strict TypeScript.
-- `frontend/eslint.config.mjs` — no `any`, no `!`, `import type`, `curly`, no barrel files, `jsx-a11y` recommended rules. See its header comment for the required `yarn add -D ...` packages.
+These configs enforce several repository conventions:
+
+- `frontend/tsconfig.app.json` — strict TypeScript for `src/` and the `@/*` path alias (`tsconfig.node.json` covers `vite.config.ts`).
+- `frontend/eslint.config.js` — type-aware typescript-eslint; no `any`, no `!`, `import type`, `curly`, no barrel files (`check-file/filename-blocklist`), `jsx-a11y` recommended rules, React hooks rules.
 - `frontend/.prettierrc.json` — `prettier-plugin-tailwindcss` for class ordering.
-- `backend/pyproject.toml` — `ruff` and `mypy --strict` configuration.
+- `backend/pyproject.toml` — planned: `ruff` and `mypy --strict` configuration (not created yet).
 
 These configs are the source of truth for the rules they cover; the matching `.github/instructions/*.instructions.md` files note this under "Enforced by tooling" instead of restating the rule as prose.
 
@@ -31,12 +35,14 @@ These configs are the source of truth for the rules they cover; the matching `.g
 
 Run commands from inside the relevant folder (`frontend/`, `backend/`, `evaluations/`) unless noted otherwise.
 
-**Frontend** (once scaffolded, via Yarn scripts):
-- Dev server: `yarn dev`
-- Build: `yarn build`
-- Lint: `yarn lint`
+**Frontend** (from `frontend/`; run `yarn install` first):
+- Dev server: `yarn dev` (Vite DevTools dock appears on the page)
+- Build: `yarn build` (type-checks, then builds)
+- Lint: `yarn lint` (auto-fix: `yarn lint:fix`)
 - Type-check: `yarn typecheck`
-- Test: `yarn test`
+- Format: `yarn format` (check only: `yarn format:check`)
+- Test: `yarn test` (watch mode: `yarn test:watch`)
+- Everything before a commit: `yarn check`
 
 **Backend** (Python/FastAPI, once scaffolded):
 - Dev server: `uvicorn <module>:app --reload`
