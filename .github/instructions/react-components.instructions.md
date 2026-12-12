@@ -28,6 +28,6 @@ Apply these conventions when creating or changing React components.
 - Extract business logic out of the component whenever it has more than five hooks or twenty lines of non-JSX logic, or when the logic is reused across different files. Move it into a custom hook or plain function.
 - Try not to define functions or variables within JSX. Declare them above the `return` statement so the JSX stays focused on structure.
 
-## Style
+## Enforced by tooling
 
-- Always use braces for `if` statements, even for single-statement bodies.
+- Always use braces for `if` statements, even for single-statement bodies — ESLint `curly` (`frontend/eslint.config.mjs`). Run `yarn lint` to check.

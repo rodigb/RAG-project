@@ -3,6 +3,7 @@ name: frontend-development
 description: >
   Design, implement, and test user-facing features with
   attention to usability, accessibility, and reliability.
+  Use when implementing, styling, or testing UI in `frontend/`.
 ---
 
 # Frontend Development

@@ -16,6 +16,17 @@ Instructions for AI coding agents working in this repository. Keep this file sho
 
 `frontend/`, `backend/`, and `evaluations/` are not yet scaffolded. Use the choices above when scaffolding them, and register the commands below as the corresponding scripts/tasks once each project exists.
 
+### Lint/type-check tooling already in place
+
+Even before the apps are scaffolded, the configs that enforce several repository conventions already exist, so `yarn lint`/`yarn typecheck` (frontend) and `ruff check .`/`mypy .` (backend) will work as soon as the matching devDependencies are installed:
+
+- `frontend/tsconfig.json` — strict TypeScript.
+- `frontend/eslint.config.mjs` — no `any`, no `!`, `import type`, `curly`, no barrel files, `jsx-a11y` recommended rules. See its header comment for the required `yarn add -D ...` packages.
+- `frontend/.prettierrc.json` — `prettier-plugin-tailwindcss` for class ordering.
+- `backend/pyproject.toml` — `ruff` and `mypy --strict` configuration.
+
+These configs are the source of truth for the rules they cover; the matching `.github/instructions/*.instructions.md` files note this under "Enforced by tooling" instead of restating the rule as prose.
+
 ## Commands
 
 Run commands from inside the relevant folder (`frontend/`, `backend/`, `evaluations/`) unless noted otherwise.
@@ -69,10 +80,10 @@ Located in `.claude/skills/`. Invoke the matching skill for its task type.
 
 | Skill | Use when |
 | --- | --- |
-| `frontend-development` | Implementing or testing user-facing features in `frontend/`. |
-| `backend-development` | Implementing server-side logic, APIs, or data access in `backend/`. |
-| `rag-development` | Building or modifying the RAG pipeline (ingestion, chunking, embeddings, retrieval, generation). |
-| `rag-evaluation` | Evaluating a RAG pipeline change's effect on retrieval or answer quality. |
-| `code-review` | Reviewing a diff for correctness, regressions, or security-relevant risks. |
-| `feature-delivery` | Delivering a requested feature end to end. |
-| `skill-review` | Reviewing skill files themselves for clarity and accuracy. |
+| `frontend-development` | Implementing, styling, or testing UI in `frontend/`. |
+| `backend-development` | Implementing routes, services, or persistence in `backend/`. |
+| `rag-development` | Changing ingestion, chunking, embeddings, retrieval, or generation logic, typically in `backend/`. |
+| `rag-evaluation` | Running or reporting evaluations with the datasets and scripts in `evaluations/`. |
+| `code-review` | Reviewing a diff anywhere in the repository, including `frontend/`, `backend/`, and `evaluations/`. |
+| `feature-delivery` | Delivering a feature that spans multiple areas, such as `frontend/` and `backend/` together. |
+| `skill-review` | Reviewing skill files in `.claude/skills/`. |

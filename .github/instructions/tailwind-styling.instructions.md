@@ -65,7 +65,7 @@ export function cn(...inputs: ClassValue[]) {
 ## Breakpoints and class ordering
 
 - Write styles mobile-first: unprefixed utilities are the smallest-viewport style, and larger breakpoints (`sm:`, `md:`, `lg:`, `xl:`, `2xl:`) progressively override them.
-- Use `prettier-plugin-tailwindcss` to keep class ordering consistent; do not hand-order classes or fight the formatter's output.
+- Class ordering is enforced by `prettier-plugin-tailwindcss` (configured in `frontend/.prettierrc.json`); do not hand-order classes or fight the formatter's output.
 
 ## Variant patterns
 

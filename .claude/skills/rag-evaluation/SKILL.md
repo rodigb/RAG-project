@@ -4,6 +4,8 @@ description: >
   Evaluate RAG pipeline changes affecting document
   chunking, embeddings, retrieval, reranking or
   answer generation.
+  Use when running or reporting evaluations with the
+  datasets and scripts in `evaluations/`.
 ---
 
 # RAG Evaluation

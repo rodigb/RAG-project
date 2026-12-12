@@ -5,17 +5,10 @@ applyTo: "**/*.{ts,tsx}"
 
 # TypeScript Instructions
 
-Apply these conventions when writing or changing TypeScript.
-
-## Type safety
-
-- Write code that satisfies `strict` mode; do not weaken `tsconfig.json` strictness to make an error disappear.
-- Never use `any`. When a type is genuinely unknown, use `unknown` and narrow it with a type guard, discriminant check, or validation before use.
-- Never use the `!` non-null assertion operator. Narrow with an explicit check (`if`, optional chaining, or a guard) instead of asserting a value is non-null.
+Apply these conventions when writing or changing TypeScript. Several related rules are enforced by tooling instead of being restated here — see "Enforced by tooling" at the end of this file.
 
 ## Imports and type declarations
 
-- Use `import type` (or inline `import { type Foo }`) for imports that are only used as types, keeping runtime imports separate from type-only ones.
 - Prefer `interface` for object shapes that represent a stable contract, especially ones a consumer might extend or that describe props and public APIs.
 - Prefer `type` for unions, intersections, tuples, mapped/conditional types, and anything that isn't a plain extensible object shape.
 
@@ -59,3 +52,12 @@ function render(state: AsyncState<Result>) {
 - Validate data at API boundaries (request bodies, query params, external API responses, environment variables) with a runtime schema validator such as Zod, rather than casting with `as`.
 - Casting with `as` does not verify anything at runtime; a mismatched shape from an external source will fail later with a confusing error instead of failing where the bad data entered.
 - Derive static types from the schema (for example `z.infer<typeof schema>`) so the validated type and the runtime check cannot drift apart.
+
+## Enforced by tooling
+
+These rules are checked automatically by `yarn typecheck` and `yarn lint`; a failure there means the rule was violated, so they are not restated as prose above:
+
+- `strict` mode — `frontend/tsconfig.json` (`compilerOptions.strict`)
+- No `any` — ESLint `@typescript-eslint/no-explicit-any` (`frontend/eslint.config.mjs`)
+- No `!` non-null assertions — ESLint `@typescript-eslint/no-non-null-assertion`
+- `import type` for type-only imports — ESLint `@typescript-eslint/consistent-type-imports` and `verbatimModuleSyntax` in `tsconfig.json`

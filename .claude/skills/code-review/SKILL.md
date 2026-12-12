@@ -3,6 +3,8 @@ name: code-review
 description: >
   Review code changes for correctness, regressions,
   security-relevant risks, and missing validation.
+  Use when reviewing a diff anywhere in the repository,
+  including `frontend/`, `backend/`, and `evaluations/`.
 ---
 
 # Code Review

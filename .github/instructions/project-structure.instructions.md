@@ -21,10 +21,13 @@ applyTo: "frontend/**/*.{ts,tsx}"
 ## Barrel files
 
 - Do not add barrel `index.ts` re-export files. Import directly from the module that defines the symbol (for example `import ChatMessage from "@/components/ChatMessage"`, not from a folder's `index.ts`).
-- Barrel files are disallowed because they obscure real module boundaries, slow down bundler tree-shaking, and make circular-import mistakes easier to introduce.
 
 ## Path aliases
 
 - Use the `@/*` path alias mapped to `src/*` for intra-app imports (for example `@/components/ChatMessage`, `@/lib/cn`) instead of long relative paths like `../../../lib/cn`.
 - Keep the alias declared consistently in both `tsconfig.json` (`compilerOptions.paths`) and the Vite config (`resolve.alias`) so editor navigation and the build agree.
 - Use relative imports (`./`, `../`) only for files within the same feature folder; use the `@/*` alias when crossing feature boundaries.
+
+## Enforced by tooling
+
+- No barrel files — ESLint `filenames/no-index` (`frontend/eslint.config.mjs`) rejects any file named `index.ts`/`index.tsx` before it can be created. Run `yarn lint` to check.

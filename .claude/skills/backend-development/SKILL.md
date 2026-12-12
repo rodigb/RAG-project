@@ -3,6 +3,7 @@ name: backend-development
 description: >
   Implement and maintain reliable server-side logic,
   APIs, data access, and background processing.
+  Use when implementing routes, services, or persistence in `backend/`.
 ---
 
 # Backend Development

@@ -3,6 +3,8 @@ name: rag-development
 description: >
   Build and modify retrieval-augmented generation
   pipelines from document ingestion through grounded answers.
+  Use when changing ingestion, chunking, embeddings, retrieval,
+  or generation logic, typically in `backend/`.
 ---
 
 # RAG Development

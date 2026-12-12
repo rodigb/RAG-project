@@ -3,6 +3,8 @@ name: feature-delivery
 description: >
   Deliver a requested feature end to end, from requirement
   discovery through implementation and verification.
+  Use when a feature spans multiple areas, such as
+  `frontend/` and `backend/` together.
 ---
 
 # Feature Delivery

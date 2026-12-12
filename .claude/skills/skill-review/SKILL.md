@@ -3,6 +3,7 @@ name: skill-review
 description: >
   Review agent skill files for clarity, accuracy,
   actionability, consistency, and safe scope.
+  Use when reviewing skill files in `.claude/skills/`.
 ---
 
 # Skill Review

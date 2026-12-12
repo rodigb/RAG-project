@@ -58,6 +58,10 @@ Apply these requirements when creating or changing user-facing interfaces. Targe
 
 See `testing.instructions.md` for how to verify accessibility in automated tests (role/accessible-name queries, translated-label queries, and keyboard-path coverage).
 
+## Enforced by tooling
+
+ESLint's `eslint-plugin-jsx-a11y` (recommended ruleset, configured in `frontend/eslint.config.mjs`) mechanically catches many common violations: missing `alt` text, invalid or missing ARIA attributes/roles, labels not associated with a control, and non-interactive elements with click handlers but no keyboard support. It cannot verify everything above — contrast, dark-theme coverage, zoom/reflow, motion preferences, and the blanket rule against repurposing native controls — so those remain documented as prose and need manual/visual verification.
+
 ## Verification
 
 - Test changed flows with keyboard-only interaction; check focus order, visibility, and that focus is not obscured.
