@@ -56,11 +56,7 @@ Apply these requirements when creating or changing user-facing interfaces. Targe
 
 ## Tests
 
-- In Testing Library tests, query interactive components with `getByRole` and an accessible `name`. This makes a missing role or lost accessible name fail the test.
-- Query form fields with `getByLabelText` using the expected translated label for the active locale; do not test only placeholder text or translation keys. Use the project's translation setup or locale fixtures to assert the rendered label.
-- Cover important keyboard paths with `userEvent.keyboard`, including focus movement and the keys used to operate the component (such as Enter, Space, Escape, or arrow keys where appropriate).
-- Use `userEvent.setup()` and await keyboard interactions. Assert the resulting focus, state, or user-visible behavior, not only that a key event was dispatched.
-- Prefer role and label queries over test IDs for user-facing controls so tests fail when semantic roles or accessible names regress.
+See `testing.instructions.md` for how to verify accessibility in automated tests (role/accessible-name queries, translated-label queries, and keyboard-path coverage).
 
 ## Verification
 
