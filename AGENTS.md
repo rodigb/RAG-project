@@ -55,6 +55,10 @@ Run commands from inside the relevant folder (`frontend/`, `backend/`, `evaluati
 
 Agents should run the narrowest relevant command to verify their own changes rather than guessing whether something passes.
 
+**Shell:** the developer uses Git Bash on Windows. Give terminal commands in bash syntax (`rm`, `cp`, forward slashes), not PowerShell or cmd.
+
+**CI:** `.github/workflows/ci.yml` runs on every push to `main` and every pull request: `yarn install --frozen-lockfile`, then lint, type-check, format check, tests, and build in `frontend/`, on the Node version in `.nvmrc`. A change is not done until `yarn check` and `yarn build` pass locally. If you add a dependency, commit the updated `yarn.lock` with `package.json`, or CI's frozen install fails.
+
 ## Folder layout
 
 - `frontend/` — React + TypeScript UI (Vite, Tailwind v4).
