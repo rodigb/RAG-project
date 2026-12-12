@@ -1,0 +1,70 @@
+# Continuous integration: runs the same checks as `yarn check` + `yarn build`
+# on GitHub's servers for every push to main and every pull request.
+name: CI
+
+# 1. WHEN it runs
+on:
+  push:
+    branches: [main]
+  pull_request:
+  # Lets you start it by hand from the Actions tab.
+  workflow_dispatch:
+
+# 2. If you push again while a run is still going, cancel the old run.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+# 3. Least privilege: the workflow can only read the repo, not change it.
+permissions:
+  contents: read
+
+jobs:
+  frontend:
+    name: Frontend (lint, typecheck, format, test, build)
+    # A fresh Linux machine, thrown away after the run.
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+
+    # Every `run:` step below executes inside frontend/.
+    defaults:
+      run:
+        working-directory: frontend
+
+    steps:
+      # 4. Download the repo onto the machine.
+      - name: Check out code
+        uses: actions/checkout@v6
+
+      # 5. Install the Node version from .nvmrc, and cache Yarn's download
+      #    cache keyed on yarn.lock so later runs install faster.
+      - name: Set up Node.js
+        uses: actions/setup-node@v6
+        with:
+          node-version-file: .nvmrc
+          cache: yarn
+          cache-dependency-path: frontend/yarn.lock
+
+      # 6. Install exactly what yarn.lock says. --frozen-lockfile fails the
+      #    run if package.json and yarn.lock disagree (someone forgot to
+      #    commit the lockfile).
+      - name: Install dependencies
+        run: yarn install --frozen-lockfile
+
+      # 7. The checks. Separate steps so the GitHub UI shows exactly which
+      #    one failed.
+      - name: Lint
+        run: yarn lint
+
+      - name: Type-check
+        run: yarn typecheck
+
+      - name: Check formatting
+        run: yarn format:check
+
+      - name: Test
+        run: yarn test
+
+      # 8. Prove the production build works.
+      - name: Build
+        run: yarn build
