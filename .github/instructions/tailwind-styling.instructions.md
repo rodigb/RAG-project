@@ -35,7 +35,7 @@ const colorClasses: Record<"red" | "green" | "blue", string> = {
   blue: "bg-blue-500 text-white",
 };
 
-<div className={colorClasses[color]} />
+<div className={colorClasses[color]} />;
 ```
 
 ## Conditional and overridable classes
@@ -53,7 +53,9 @@ export function cn(...inputs: ClassValue[]) {
 ```
 
 ```tsx
-<button className={cn("rounded px-4 py-2", isActive && "bg-brand-500", className)} />
+<button
+  className={cn("rounded px-4 py-2", isActive && "bg-brand-500", className)}
+/>
 ```
 
 ## Design tokens over arbitrary values
@@ -69,7 +71,7 @@ export function cn(...inputs: ClassValue[]) {
 
 ## Variant patterns
 
-- For components with multiple visual variants (for example `Button` with `variant` and `size` props), use `cva` (`class-variance-authority`) to define the variant map instead of ad hoc conditionals:
+- Model variants as a union type plus a `Record<Variant, string>` of complete, static class strings, combined with `cn()`. Do not use `cva`.
 
 ```ts
 import { cva, type VariantProps } from "class-variance-authority";
@@ -78,7 +80,8 @@ export const buttonVariants = cva("rounded font-medium transition-colors", {
   variants: {
     variant: {
       primary: "bg-brand-500 text-white hover:bg-brand-600",
-      secondary: "bg-gray-100 text-gray-900 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-100",
+      secondary:
+        "bg-gray-100 text-gray-900 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-100",
     },
     size: {
       sm: "px-3 py-1.5 text-sm",
