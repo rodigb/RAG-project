@@ -40,23 +40,7 @@ const colorClasses: Record<"red" | "green" | "blue", string> = {
 
 ## Conditional and overridable classes
 
-- Use a `cn()` helper built on `clsx` and `tailwind-merge` for combining conditional classes and letting later classes override earlier conflicting ones:
-
-```ts
-// src/lib/cn.ts
-import { clsx, type ClassValue } from "clsx";
-import { twMerge } from "tailwind-merge";
-
-export function cn(...inputs: ClassValue[]) {
-  return twMerge(clsx(inputs));
-}
-```
-
-```tsx
-<button
-  className={cn("rounded px-4 py-2", isActive && "bg-brand-500", className)}
-/>
-```
+- Use `className` directly with complete, static class strings. Avoid combining conflicting Tailwind utilities; their order in `className` does not guarantee which style wins.
 
 ## Design tokens over arbitrary values
 
@@ -71,27 +55,4 @@ export function cn(...inputs: ClassValue[]) {
 
 ## Variant patterns
 
-- Model variants as a union type plus a `Record<Variant, string>` of complete, static class strings, combined with `cn()`. Do not use `cva`.
-
-```ts
-import { cva, type VariantProps } from "class-variance-authority";
-
-export const buttonVariants = cva("rounded font-medium transition-colors", {
-  variants: {
-    variant: {
-      primary: "bg-brand-500 text-white hover:bg-brand-600",
-      secondary:
-        "bg-gray-100 text-gray-900 hover:bg-gray-200 dark:bg-gray-800 dark:text-gray-100",
-    },
-    size: {
-      sm: "px-3 py-1.5 text-sm",
-      md: "px-4 py-2 text-base",
-    },
-  },
-  defaultVariants: { variant: "primary", size: "md" },
-});
-
-export type ButtonVariants = VariantProps<typeof buttonVariants>;
-```
-
-- Combine `cva` output with `cn()` when the component also accepts a `className` prop for one-off overrides.
+- Model variants as a union type plus a `Record<Variant, string>` of complete, static class strings. Do not use `cva`.

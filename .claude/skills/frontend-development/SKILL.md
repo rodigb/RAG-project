@@ -21,13 +21,13 @@ Deliver clear, accessible, responsive user experiences that fit the existing app
 - `src/pages/`: pages compose components; they should contain little raw styling.
 - **Component API:**
 - Accept the native element's props with `ComponentProps<"div">` (or `"button"`, etc.) and spread them, so `id`, `aria-*` and event handlers just work.
-- Accept `className` and merge it last with `cn()`, so callers can make one-off tweaks.
+- Accept `className` for one-off tweaks, avoiding conflicting Tailwind utilities.
 - Model visual differences as `cva` variants (`tone`, `size`), never as boolean props like `isBlue`.
 - React 19 passes `ref` as a normal prop; don't use `forwardRef`.
 - **Shared styles across elements:** when the same look is needed on different elements (a `<button>` and a router `<Link>`), export the `cva` function from its own file (`buttonVariants.ts`) and use it on both. Don't duplicate the classes.
 - **Shared one-liners** such as the focus ring live as constants in `src/lib/styles.ts`.
 - **Don't over-abstract:** no "god components" with 10+ props. If a variant needs very different markup, make it a separate component.
-- **Each new primitive gets a test** for its accessible role/name and for `className` merging.
+- **Each new primitive gets a test** for its accessible role/name and any supported `className` customization.
 
 ## Workflow
 

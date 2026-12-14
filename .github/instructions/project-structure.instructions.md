@@ -24,7 +24,7 @@ applyTo: "frontend/**/*.{ts,tsx}"
 
 ## Path aliases
 
-- Use the `@/*` path alias mapped to `src/*` for intra-app imports (for example `@/components/ChatMessage`, `@/lib/cn`) instead of long relative paths like `../../../lib/cn`.
+- Use the `@/*` path alias mapped to `src/*` for intra-app imports (for example `@/components/ChatMessage`, `@/lib/theme`) instead of long relative paths like `../../../lib/theme`.
 - Keep the alias declared consistently in both `tsconfig.json` (`compilerOptions.paths`) and the Vite config (`resolve.alias`) so editor navigation and the build agree.
 - Use relative imports (`./`, `../`) only for files within the same feature folder; use the `@/*` alias when crossing feature boundaries.
 
