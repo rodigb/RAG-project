@@ -12,12 +12,29 @@ description: >
 
 Deliver clear, accessible, responsive user experiences that fit the existing application and behave reliably across loading, success, empty, and error states.
 
+## Reusable components
+
+- **Rule of two:** the second time a styled element appears (same classes, same purpose), extract it. Don't extract one-off layout.
+- **Where things go:**
+- `src/components/ui/`: generic, app-agnostic primitives (Button, Card, Container, Eyebrow, Badge). No business logic, no data fetching.
+- `src/components/<feature>/`: composed pieces for one feature (for example `landing/HowItWorksStep.tsx`).
+- `src/pages/`: pages compose components; they should contain little raw styling.
+- **Component API:**
+- Accept the native element's props with `ComponentProps<"div">` (or `"button"`, etc.) and spread them, so `id`, `aria-*` and event handlers just work.
+- Accept `className` and merge it last with `cn()`, so callers can make one-off tweaks.
+- Model visual differences as `cva` variants (`tone`, `size`), never as boolean props like `isBlue`.
+- React 19 passes `ref` as a normal prop; don't use `forwardRef`.
+- **Shared styles across elements:** when the same look is needed on different elements (a `<button>` and a router `<Link>`), export the `cva` function from its own file (`buttonVariants.ts`) and use it on both. Don't duplicate the classes.
+- **Shared one-liners** such as the focus ring live as constants in `src/lib/styles.ts`.
+- **Don't over-abstract:** no "god components" with 10+ props. If a variant needs very different markup, make it a separate component.
+- **Each new primitive gets a test** for its accessible role/name and for `className` merging.
+
 ## Workflow
 
 1. Read the relevant screens, components, routes, tests, and project instructions before changing code.
 2. Identify the user goal, supported viewport sizes, interaction states, and acceptance criteria.
-3. Follow the established framework, design system, component patterns, and styling conventions; do not introduce a new UI dependency without need.
-4. Implement the smallest cohesive change, keeping presentation, state, and data access consistent with nearby code.
+3. Check `src/components/ui/` for an existing primitive (Button, Card, Container, Eyebrow, Badge…) before writing markup. Use or extend it rather than re-writing its classes.
+4. Implement the smallest cohesive change. When the same element with the same classes appears a second time, extract it into a component before finishing (see "Reusable components").
 5. Handle loading, empty, validation, success, and failure states where applicable.
 6. Verify keyboard interaction, semantic structure, accessible names, focus behavior, and responsive layout.
 7. Run the narrowest relevant tests, lint, type-check, or build command available.
