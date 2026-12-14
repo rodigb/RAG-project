@@ -18,7 +18,14 @@ Instructions for AI coding agents working in this repository. Keep this file sho
 
 `frontend/` is scaffolded. `backend/` and `evaluations/` are not yet scaffolded; use the choices above when scaffolding them, and register the commands below as scripts/tasks once each project exists.
 
-Not yet decided for the frontend (ask before picking one): client-side router, data-fetching library (see `data-fetching.instructions.md`), and markdown renderer for answers.
+Frontend decisions (see `docs/decisions/0001-frontend-libraries.md`; do not swap without asking):
+
+- Routing: **React Router** (data/library mode, `createBrowserRouter`). Pages live in `frontend/src/pages/`.
+- Server data (documents, settings, health): **TanStack Query**. Streaming chat answers use a dedicated custom hook over `fetch` + `AbortController`, not TanStack Query.
+- Answer rendering: **react-markdown** with **rehype-sanitize**. Never render model output as raw HTML.
+- First version scope: the **landing page** only. Chat, documents, and settings pages come later; do not build them unless asked.
+
+These libraries are not installed yet; add them when the first feature needs them.
 
 ### Lint/type-check tooling
 
