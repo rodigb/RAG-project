@@ -23,7 +23,7 @@ Frontend decisions (see `docs/decisions/0001-frontend-libraries.md`; do not swap
 - Routing: **React Router** (data/library mode, `createBrowserRouter`). Pages live in `frontend/src/pages/`.
 - Server data (documents, settings, health): **TanStack Query**. Streaming chat answers use a dedicated custom hook over `fetch` + `AbortController`, not TanStack Query.
 - Answer rendering: **react-markdown** with **rehype-sanitize**. Never render model output as raw HTML.
-- First version scope: the **landing page** only. Chat, documents, and settings pages come later; do not build them unless asked.
+- Current scope: a blank home screen with one placeholder button. Further features come later.
 
 React Router is installed. Add the other libraries when the first feature needs them.
 
