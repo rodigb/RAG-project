@@ -8,7 +8,7 @@ Instructions for AI coding agents working in this repository. Keep this file sho
 | --- | --- |
 | Frontend framework | React 19 + TypeScript 6 (`~6.0`; typescript-eslint does not support 6.1+/7 yet) |
 | Frontend build tool | Vite 8, with Vite DevTools in dev (`devtools.apply: 'serve'`) |
-| Styling | Tailwind CSS v4 (`@tailwindcss/vite`; tokens in `frontend/src/index.css`) |
+| Styling | Tailwind CSS v4 (`@tailwindcss/vite`; tokens in `frontend/src/index.css`, component tone classes in `frontend/src/lib/theme.ts`) |
 | Frontend lint/format | ESLint 9 (not 10: `eslint-plugin-jsx-a11y` supports up to 9) + typescript-eslint; Prettier + `prettier-plugin-tailwindcss` |
 | Frontend test runner | Vitest + React Testing Library + MSW |
 | Package manager | Yarn 1 (classic); commit `yarn.lock`, never mix with npm |
