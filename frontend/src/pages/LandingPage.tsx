@@ -1,5 +1,7 @@
 import { useRef } from "react";
 
+import Card from "@/components/ui/Card";
+
 const steps = [
   {
     title: "Upload documents",
@@ -69,23 +71,23 @@ export default function LandingPage() {
               </span>
             </div>
             <div className="mt-7 space-y-4">
-              <div className="rounded-xl bg-brand-50 p-5 dark:bg-brand-950">
+              <Card tone="brand">
                 <p className="text-sm font-semibold text-brand-700 dark:text-brand-300">
                   01 / Your documents
                 </p>
                 <div className="mt-4 h-2 w-3/4 rounded-full bg-brand-200 dark:bg-brand-800" />
                 <div className="mt-2 h-2 w-1/2 rounded-full bg-brand-200 dark:bg-brand-800" />
-              </div>
-              <div className="rounded-xl border border-gray-200 p-5 dark:border-gray-700">
+              </Card>
+              <Card>
                 <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
                   02 / Your questions
                 </p>
-              </div>
-              <div className="rounded-xl border border-gray-200 p-5 dark:border-gray-700">
+              </Card>
+              <Card>
                 <p className="text-sm font-semibold text-gray-700 dark:text-gray-300">
                   03 / Answers with sources
                 </p>
-              </div>
+              </Card>
             </div>
           </div>
         </div>
@@ -104,19 +106,18 @@ export default function LandingPage() {
         </h2>
         <ol className="mt-10 grid gap-5 md:grid-cols-3">
           {steps.map((step, index) => (
-            <li
-              key={step.title}
-              className="rounded-xl border border-gray-200 bg-white p-6 dark:border-gray-800 dark:bg-gray-900"
-            >
-              <span className="flex size-10 items-center justify-center rounded-lg bg-brand-100 text-sm font-bold text-brand-800 dark:bg-brand-900 dark:text-brand-100">
-                {String(index + 1).padStart(2, "0")}
-              </span>
-              <h3 className="mt-6 text-lg font-bold text-gray-950 dark:text-white">
-                {step.title}
-              </h3>
-              <p className="mt-3 leading-7 text-gray-700 dark:text-gray-300">
-                {step.description}
-              </p>
+            <li key={step.title}>
+              <Card tone="raised" className="h-full">
+                <span className="flex size-10 items-center justify-center rounded-lg bg-brand-100 text-sm font-bold text-brand-800 dark:bg-brand-900 dark:text-brand-100">
+                  {String(index + 1).padStart(2, "0")}
+                </span>
+                <h3 className="mt-6 text-lg font-bold text-gray-950 dark:text-white">
+                  {step.title}
+                </h3>
+                <p className="mt-3 leading-7 text-gray-700 dark:text-gray-300">
+                  {step.description}
+                </p>
+              </Card>
             </li>
           ))}
         </ol>
