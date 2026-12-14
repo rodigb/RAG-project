@@ -25,7 +25,7 @@ Frontend decisions (see `docs/decisions/0001-frontend-libraries.md`; do not swap
 - Answer rendering: **react-markdown** with **rehype-sanitize**. Never render model output as raw HTML.
 - First version scope: the **landing page** only. Chat, documents, and settings pages come later; do not build them unless asked.
 
-These libraries are not installed yet; add them when the first feature needs them.
+React Router is installed. Add the other libraries when the first feature needs them.
 
 ### Lint/type-check tooling
 
@@ -49,7 +49,7 @@ Run commands from inside the relevant folder (`frontend/`, `backend/`, `evaluati
 - Type-check: `yarn typecheck`
 - Format: `yarn format` (check only: `yarn format:check`)
 - Test: `yarn test` (watch mode: `yarn test:watch`)
-- Everything before a commit: `yarn check`
+- Everything before a commit: `yarn run check` (Yarn Classic reserves `yarn check` for its built-in command)
 
 **Backend** (Python/FastAPI, once scaffolded):
 - Dev server: `uvicorn <module>:app --reload`
@@ -64,7 +64,7 @@ Agents should run the narrowest relevant command to verify their own changes rat
 
 **Shell:** the developer uses Git Bash on Windows. Give terminal commands in bash syntax (`rm`, `cp`, forward slashes), not PowerShell or cmd.
 
-**CI:** `.github/workflows/ci.yml` runs on every push to `main` and every pull request: `yarn install --frozen-lockfile`, then lint, type-check, format check, tests, and build in `frontend/`, on the Node version in `.nvmrc`. A change is not done until `yarn check` and `yarn build` pass locally. If you add a dependency, commit the updated `yarn.lock` with `package.json`, or CI's frozen install fails.
+**CI:** `.github/workflows/ci.yml` runs on every push to `main` and every pull request: `yarn install --frozen-lockfile`, then lint, type-check, format check, tests, and build in `frontend/`, on the Node version in `.nvmrc`. A change is not done until `yarn run check` and `yarn build` pass locally. If you add a dependency, commit the updated `yarn.lock` with `package.json`, or CI's frozen install fails.
 
 ## Folder layout
 
