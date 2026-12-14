@@ -19,8 +19,6 @@ answers, which arrive as markdown and must be treated as untrusted
 | Streaming chat | Custom hook over `fetch` + `AbortController` | Token streams are not request/response data; TanStack Query is not a good fit. Needed for the stop/retry behaviour in the chat UI rules. |
 | Markdown answers | react-markdown + rehype-sanitize | Renders markdown without `dangerouslySetInnerHTML`; sanitises model output. |
 
-Current scope: a blank home screen with one placeholder button. Further features follow later.
-
 ## Alternatives considered
 
 - **TanStack Router:** fully type-safe routes, but newer and less common. Can be revisited if route typing becomes a pain point.

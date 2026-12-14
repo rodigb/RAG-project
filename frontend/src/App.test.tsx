@@ -5,16 +5,21 @@ import { describe, expect, it } from "vitest";
 
 import { routes } from "@/routes";
 
-describe("home screen", () => {
-  it("shows a single keyboard-focusable button", async () => {
+describe("chat screen", () => {
+  it("shows a message area and an editable input", async () => {
     const user = userEvent.setup();
     const router = createMemoryRouter(routes, { initialEntries: ["/"] });
     render(<RouterProvider router={router} />);
 
-    expect(screen.getByRole("main")).toBeInTheDocument();
-    const button = screen.getByRole("button", { name: "Button" });
-    expect(screen.getAllByRole("button")).toHaveLength(1);
+    expect(screen.getByRole("region", { name: "Messages" })).toHaveTextContent(
+      "Messages and responses will appear here.",
+    );
+    const input = screen.getByRole("textbox", { name: "Message" });
     await user.tab();
-    expect(button).toHaveFocus();
+    expect(input).toHaveFocus();
+    await user.keyboard("Hello");
+    expect(input).toHaveValue("Hello");
+    expect(screen.getByRole("button", { name: "Send" })).toBeDisabled();
+    expect(screen.getByText("Sending is not available yet.")).toBeVisible();
   });
 });

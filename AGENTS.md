@@ -8,7 +8,7 @@ Instructions for AI coding agents working in this repository. Keep this file sho
 | --- | --- |
 | Frontend framework | React 19 + TypeScript 6 (`~6.0`; typescript-eslint does not support 6.1+/7 yet) |
 | Frontend build tool | Vite 8, with Vite DevTools in dev (`devtools.apply: 'serve'`) |
-| Styling | Tailwind CSS v4 (`@tailwindcss/vite`; tokens in `frontend/src/index.css`, component tone classes in `frontend/src/lib/theme.ts`) |
+| Styling | Tailwind CSS v4 (`@tailwindcss/vite`; tokens in `frontend/src/index.css`, component tone classes in `frontend/src/theme.ts`) |
 | Frontend lint/format | ESLint 9 (not 10: `eslint-plugin-jsx-a11y` supports up to 9) + typescript-eslint; Prettier + `prettier-plugin-tailwindcss` |
 | Frontend test runner | Vitest + React Testing Library + MSW |
 | Package manager | Yarn 1 (classic); commit `yarn.lock`, never mix with npm |
@@ -23,7 +23,7 @@ Frontend decisions (see `docs/decisions/0001-frontend-libraries.md`; do not swap
 - Routing: **React Router** (data/library mode, `createBrowserRouter`). Pages live in `frontend/src/pages/`.
 - Server data (documents, settings, health): **TanStack Query**. Streaming chat answers use a dedicated custom hook over `fetch` + `AbortController`, not TanStack Query.
 - Answer rendering: **react-markdown** with **rehype-sanitize**. Never render model output as raw HTML.
-- Current scope: a blank home screen with one placeholder button. Further features come later.
+- Current scope: a chat screen design with a message area and input. Sending and responses come later.
 
 React Router is installed. Add the other libraries when the first feature needs them.
 
