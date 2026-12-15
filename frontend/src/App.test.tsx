@@ -32,13 +32,14 @@ describe("chat screen", () => {
     const navigation = screen.getByRole("navigation", {
       name: "Main navigation",
     });
-    expect(
-      within(navigation).getByRole("link", { name: "Chat" }),
-    ).toHaveAttribute("aria-current", "page");
+    const chat = within(navigation).getByRole("link", { name: "Chat" });
+    expect(chat).toHaveAttribute("aria-current", "page");
+    expect(chat.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     for (const name of ["Documents", "Agents", "Evaluations", "Settings"]) {
       const item = within(navigation).getByRole("button", { name });
       expect(item).toBeDisabled();
       expect(item).toHaveAccessibleDescription("More sections coming soon.");
+      expect(item.querySelector("svg")).toHaveAttribute("aria-hidden", "true");
     }
   });
 });

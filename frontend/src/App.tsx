@@ -1,4 +1,4 @@
-import Sidebar from "@/components/Sidebar";
+import Sidebar from "@/feature/navigation/components/Sidebar";
 import ChatInput from "@/feature/chat/components/ChatInput";
 import ChatMessages from "@/feature/chat/components/ChatMessages";
 
