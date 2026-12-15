@@ -29,6 +29,30 @@ Deliver clear, accessible, responsive user experiences that fit the existing app
 - **Don't over-abstract:** no "god components" with 10+ props. If a variant needs very different markup, make it a separate component.
 - **Each new primitive gets a test** for its accessible role/name and any supported `className` customization.
 
+## Icons
+
+- Place named SVG icon components in `src/assets/icons/`. Export each as a named `React.FC<IconProps>` with `size = 22` and `className`; apply the size to both dimensions and pass through SVG props.
+- Icons are decorative by default (`aria-hidden="true"` and `focusable="false"`). When an icon conveys meaning on its own, provide an accessible name and override the decorative state.
+
+```tsx
+import type { FC } from "react";
+import type { IconProps } from "./iconProps";
+
+export const ExampleIcon: FC<IconProps> = ({ size = 22, className, ...props }) => (
+  <svg
+    aria-hidden="true"
+    focusable="false"
+    viewBox="0 0 24 24"
+    width={size}
+    height={size}
+    className={className}
+    {...props}
+  >
+    <path d="M4 5h16v11H9l-5 4V5Z" />
+  </svg>
+);
+```
+
 ## Workflow
 
 1. Read the relevant screens, components, routes, tests, and project instructions before changing code.

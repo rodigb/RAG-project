@@ -77,7 +77,7 @@ Agents should run the narrowest relevant command to verify their own changes rat
 
 ## Instruction index
 
-Located in `.github/instructions/`. Apply these automatically when touching matching files.
+Located in `.github/instructions/`. Read only the files whose "Applies to" pattern matches the files you are about to edit; do not read the others.
 
 | File | Applies to | When it applies |
 | --- | --- | --- |
@@ -92,14 +92,6 @@ Located in `.github/instructions/`. Apply these automatically when touching matc
 
 ## Skill index
 
-Located in `.claude/skills/`. Invoke the matching skill for its task type.
+## Skills
 
-| Skill | Use when |
-| --- | --- |
-| `frontend-development` | Implementing, styling, or testing UI in `frontend/`. |
-| `backend-development` | Implementing routes, services, or persistence in `backend/`. |
-| `rag-development` | Changing ingestion, chunking, embeddings, retrieval, or generation logic, typically in `backend/`. |
-| `rag-evaluation` | Running or reporting evaluations with the datasets and scripts in `evaluations/`. |
-| `code-review` | Reviewing a diff anywhere in the repository, including `frontend/`, `backend/`, and `evaluations/`. |
-| `feature-delivery` | Delivering a feature that spans multiple areas, such as `frontend/` and `backend/` together. |
-| `skill-review` | Reviewing skill files in `.claude/skills/`. |
+Skills in `.claude/skills/` are discovered automatically from their `description`. Do not open or read skill files to decide which applies; load only the one skill whose description matches the task. If none matches, proceed without one.
