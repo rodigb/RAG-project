@@ -13,7 +13,7 @@ Apply these conventions when creating or changing React components.
 - Avoid wrapping a component in `React.memo` unless there is a clear, demonstrated performance rationale; it adds comparison overhead and complexity that is not worth paying for by default.
 - Give `React.createContext` a meaningful default value that reflects real usage, rather than `null` or `undefined`, so consumers used outside a provider fail predictably or behave sensibly.
 - Before writing styled markup, check `src/components/ui/` for an existing primitive. Never copy a primitive's class string into a page.
-- Declare props with an `interface <Name>Props` above the component, and destructure them in the function signature with defaults (`tone = "outline"`). Don't use `React.FC`.
+- Declare props with an `interface <Name>Props` above the component, and destructure them with defaults (`tone = "outline"`). Don't use `React.FC` except for SVG icon components in `src/assets/icons/`.
 
 ## Refs and the DOM
 

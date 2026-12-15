@@ -15,7 +15,7 @@ applyTo: "frontend/**/*.{ts,tsx}"
 
 ## Exports
 
-- Use a default export per component file: `export default function ChatMessage(...) { ... }`.
+- Use a default export per component file: `export default function ChatMessage(...) { ... }`. SVG icon components in `src/assets/icons/` use named exports.
 - Use named exports for anything that isn't the file's single component (types, constants, helper functions colocated in the same file).
 
 ## Barrel files
