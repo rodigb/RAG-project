@@ -6,6 +6,7 @@ import { ChatIcon } from "./ChatIcon";
 import { DocumentsIcon } from "./DocumentsIcon";
 import { EvaluationsIcon } from "./EvaluationsIcon";
 import { SettingsIcon } from "./SettingsIcon";
+import { UploadIcon } from "./UploadIcon";
 
 describe.each([
   { name: "Chat", Icon: ChatIcon },
@@ -13,6 +14,7 @@ describe.each([
   { name: "Agents", Icon: AgentsIcon },
   { name: "Evaluations", Icon: EvaluationsIcon },
   { name: "Settings", Icon: SettingsIcon },
+  { name: "Upload", Icon: UploadIcon },
 ])("$name icon", ({ Icon }) => {
   it("uses the default size and is decorative", () => {
     const { container } = render(<Icon />);

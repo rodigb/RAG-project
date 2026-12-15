@@ -7,11 +7,12 @@ import { DocumentsIcon } from "@/assets/icons/DocumentsIcon";
 import { EvaluationsIcon } from "@/assets/icons/EvaluationsIcon";
 import { SettingsIcon } from "@/assets/icons/SettingsIcon";
 
+const availableSections = [
+  { label: "Chat", icon: ChatIcon, to: "/" },
+  { label: "Knowledge Base", icon: DocumentsIcon, to: "/knowledge-base" },
+];
+
 const upcomingSections = [
-  {
-    label: "Documents",
-    icon: DocumentsIcon,
-  },
   {
     label: "Agents",
     icon: AgentsIcon,
@@ -38,16 +39,25 @@ export default function Sidebar() {
         RAG Assistant
       </p>
       <ul className="mt-5 flex flex-wrap gap-1 md:flex-col">
-        <li>
-          <NavLink
-            to="/"
-            end
-            className="flex min-h-11 items-center gap-3 rounded-lg bg-brand-100 px-3 font-semibold text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 md:w-full dark:bg-brand-900 dark:text-brand-100 dark:focus-visible:outline-brand-300"
-          >
-            <ChatIcon size={20} className="shrink-0" />
-            Chat
-          </NavLink>
-        </li>
+        {availableSections.map((section) => {
+          const Icon = section.icon;
+          return (
+            <li key={section.label}>
+              <NavLink
+                to={section.to}
+                end
+                className={({ isActive }) =>
+                  isActive
+                    ? "flex min-h-11 items-center gap-3 rounded-lg bg-brand-100 px-3 font-semibold text-brand-800 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 md:w-full dark:bg-brand-900 dark:text-brand-100 dark:focus-visible:outline-brand-300"
+                    : "flex min-h-11 items-center gap-3 rounded-lg px-3 font-medium text-gray-700 hover:bg-gray-200 focus-visible:outline-2 focus-visible:outline-offset-2 focus-visible:outline-brand-700 md:w-full dark:text-gray-300 dark:hover:bg-gray-800 dark:focus-visible:outline-brand-300"
+                }
+              >
+                <Icon size={20} className="shrink-0" />
+                {section.label}
+              </NavLink>
+            </li>
+          );
+        })}
         {upcomingSections.map((section) => {
           const Icon = section.icon;
           return (
